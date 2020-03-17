@@ -1,25 +1,3 @@
-## 3월 16일 - iOS
-
-#### applicationWillTerminate(_:)
-
-이 메소드는 iOS3.x나 이전버전에서는 사용자가 앱을 종료하면 언제나 호출된다. 백그라운드 실행을 지원하는 앱의 경우, 앱이 단순히 백그라운드로 이동하기 때문에 사용자가 앱을 종료 할 때 이 메소드는 일반적으로 호출되지 않는다. 하지만 이 메소드는 앱이 백그라운드에서 실행 중이고(not suspended) 시스템이 어떠한 이유로 앱을 종료하면 호출된다.
-
-이 메소드를 호출하고 나서, 관심있는 객체에게 전환에 응답할 수 있는 기회를 주기위해 앱은 `willTerminateNotification` notification을 발송한다.
-
-
-
-## 페어 프로그래밍
-
-#### 네비게이터(Navigator) / 드라이버(Driver)
-
-두가지 역할을 다 해야한다.
-
-
-
----
-
-## Photo Library 
-
 1. PHFetchResult\<PHAsset>
 
 2. PHFetchResult.object(at:)
@@ -126,35 +104,6 @@ func photoLibraryDidChange(_ changeInstance: PHChange)
 #### Handling Changes: An Example
 
 The view controller keeps a reference to the [`PHAssetCollection`](https://developer.apple.com/documentation/photokit/phassetcollection) object representing the displayed album and the [`PHFetchResult`](https://developer.apple.com/documentation/photokit/phfetchresult) object (returned by the [`fetchAssets(in:options:)`](https://developer.apple.com/documentation/photokit/phasset/1624757-fetchassets) method) listing the album’s contents. Then, in its [`photoLibraryDidChange(_:)`](https://developer.apple.com/documentation/photokit/phphotolibrarychangeobserver/1620746-photolibrarydidchange) method, the view controller checks for differences between the objects it fetched and the new state of the photo library, and updates its collection view accordingly.
-
-<br>
-
-----
-
-#### UICollectionViewDelegateFlowLayout 사용한 cellSize를 변경하는 법
-
-```swift
-class ViewController: UIViewController {
-
-    @IBOutlet weak var collectionView: UICollectionView!
-    private let datasource = CollectionViewDataSource(count: 40)
-    private var size: CGSize = CGSize(width: 80, height: 80)
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        collectionView.dataSource = datasource
-        collectionView.delegate = self
-    }
-}
-
-extension ViewController: UICollectionViewDelegateFlowLayout {
-    public func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        return size
-    }
-```
-
-`UICollectionViewDelegateFlowLayout`는 `UICollectionViewDelegate`를 상속한다.
-{: .notice--warning}
 
 <br>
 
