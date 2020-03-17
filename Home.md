@@ -1,1 +1,1 @@
-Welcome to the photos-6 wiki!
+- [PhotoLibrary](https://github.com/codesquad-memeber-2020/photos-6/wiki/PhotoLibrary)
